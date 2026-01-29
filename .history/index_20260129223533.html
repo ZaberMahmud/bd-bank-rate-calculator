@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaber's Bank Calculator - BD Banking Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-calculator"></i>
+                    <div class="logo-text">
+                        <h1>Zaber's <span>Bank</span> Calculator</h1>
+                        <p class="tagline">Bangladesh Banking & Financial Tools</p>
+                    </div>
+                </div>
+                <div class="date-display">
+                    <i class="far fa-calendar-alt"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-card">
+                    <i class="fas fa-percentage"></i>
+                    <div>
+                        <h3>Avg. Loan Rate</h3>
+                        <p class="stat-value" id="avgLoanRate">12.5%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <div>
+                        <h3>Avg. Deposit Rate</h3>
+                        <p class="stat-value" id="avgDepositRate">8.2%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h3>Inflation Rate</h3>
+                        <p class="stat-value" id="inflationRate">9.1%</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calculator Dashboard -->
+            <div class="dashboard-grid">
+                <!-- Left Column: Calculators -->
+                <div class="dashboard-column">
+                    <!-- Calculator Tabs -->
+                    <div class="calculator-tabs">
+                        <div class="tab-nav">
+                            <button class="tab-btn active" data-tab="loan">
+                                <i class="fas fa-money-check-alt"></i>
+                                <span>Loan EMI Calculator</span>
+                            </button>
+                            <button class="tab-btn" data-tab="deposit">
+                                <i class="fas fa-piggy-bank"></i>
+                                <span>Deposit Calculator</span>
+                            </button>
+                            <button class="tab-btn" data-tab="savings">
+                                <i class="fas fa-bullseye"></i>
+                                <span>Saving Goal Planner</span>
+                            </button>
+                        </div>
+
+                        <!-- Loan Calculator -->
+                        <div class="tab-content active" id="loan-tab">
+                            <div class="calculator-card">
+                                <h2><i class="fas fa-calculator"></i> Loan EMI Calculator</h2>
+                                <div class="calculator-form">
+                                    <div class="form-group">
+                                        <label for="loanAmount">
+                                            <i class="fas fa-money-bill-wave"></i> Loan Amount (BDT)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="loanAmount" value="1000000" min="10000" max="100000000" step="10000">
+                                            <div class="slider-container">
+                                                <input type="range" id="loanAmountSlider" min="50000" max="5000000" value="1000000" step="50000">
+                                                <div class="slider-labels">
+                                                    <span>50,000</span>
+                                                    <span>50,00,000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="loanRate">
+                                            <i class="fas fa-percentage"></i> Interest Rate (%)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="loanRate" value="12.5" min="1" max="30" step="0.1">
+                                            <div class="slider-container">
+                                                <input type="range" id="loanRateSlider" min="5" max="25" value="12.5" step="0.1">
+                                                <div class="slider-labels">
+                                                    <span>5%</span>
+                                                    <span>25%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="loanYears">
+                                            <i class="far fa-calendar"></i> Tenure (Years)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="loanYears" value="5" min="1" max="30" step="1">
+                                            <div class="slider-container">
+                                                <input type="range" id="loanYearsSlider" min="1" max="30" value="5" step="1">
+                                                <div class="slider-labels">
+                                                    <span>1 Year</span>
+                                                    <span>30 Years</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="loanBank">
+                                            <i class="fas fa-university"></i> Select Bank
+                                        </label>
+                                        <select id="loanBank" class="bank-select">
+                                            <option value="">Custom Rate</option>
+                                            <option value="14">Bank Asia (14%)</option>
+                                            <option value="12.5">Prime Bank (12.5%)</option>
+                                            <option value="13.5">Trust Bank (13.5%)</option>
+                                            <option value="11.5">Islami Bank (11.5%)</option>
+                                            <option value="12">Dhaka Bank (12%)</option>
+                                            <option value="13">Southeast Bank (13%)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="calculator-actions">
+                                        <button class="btn btn-primary" id="calculateLoanBtn">
+                                            <i class="fas fa-calculator"></i> Calculate EMI
+                                        </button>
+                                        <button class="btn btn-secondary" id="resetLoanBtn">
+                                            <i class="fas fa-redo"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="calculator-results" id="loanResults">
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-money-check-alt"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Monthly EMI</h3>
+                                            <p class="result-value" id="emiAmount">৳ 0</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Total Interest</h3>
+                                            <p class="result-value" id="totalInterest">৳ 0</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-hand-holding-usd"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Total Payment</h3>
+                                            <p class="result-value" id="totalPayment">৳ 0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deposit Calculator -->
+                        <div class="tab-content" id="deposit-tab">
+                            <div class="calculator-card">
+                                <h2><i class="fas fa-piggy-bank"></i> Deposit / FDR Calculator</h2>
+                                <div class="calculator-form">
+                                    <div class="form-group">
+                                        <label for="depAmount">
+                                            <i class="fas fa-coins"></i> Deposit Amount (BDT)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="depAmount" value="500000" min="10000" max="100000000" step="10000">
+                                            <div class="slider-container">
+                                                <input type="range" id="depAmountSlider" min="25000" max="2000000" value="500000" step="25000">
+                                                <div class="slider-labels">
+                                                    <span>25,000</span>
+                                                    <span>20,00,000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="depRate">
+                                            <i class="fas fa-percentage"></i> Interest Rate (%)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="depRate" value="9" min="1" max="20" step="0.1">
+                                            <div class="slider-container">
+                                                <input type="range" id="depRateSlider" min="1" max="15" value="9" step="0.1">
+                                                <div class="slider-labels">
+                                                    <span>1%</span>
+                                                    <span>15%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="depYears">
+                                            <i class="far fa-calendar"></i> Duration (Years)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="depYears" value="3" min="0.5" max="20" step="0.5">
+                                            <div class="slider-container">
+                                                <input type="range" id="depYearsSlider" min="1" max="10" value="3" step="1">
+                                                <div class="slider-labels">
+                                                    <span>1 Year</span>
+                                                    <span>10 Years</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="depBank">
+                                            <i class="fas fa-university"></i> Select Bank
+                                        </label>
+                                        <select id="depBank" class="bank-select">
+                                            <option value="">Custom Rate</option>
+                                            <option value="10">Sonali Bank (10%)</option>
+                                            <option value="11.5">AB Bank (11.5%)</option>
+                                            <option value="9.5">EXIM Bank (9.5%)</option>
+                                            <option value="5">ONE Bank (5%)</option>
+                                            <option value="2.5">Trust Bank (2.5%)</option>
+                                            <option value="8.5">Dutch-Bangla Bank (8.5%)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="calculator-actions">
+                                        <button class="btn btn-primary" id="calculateDepositBtn">
+                                            <i class="fas fa-calculator"></i> Calculate Return
+                                        </button>
+                                        <button class="btn btn-secondary" id="resetDepositBtn">
+                                            <i class="fas fa-redo"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="calculator-results" id="depositResults">
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Maturity Amount</h3>
+                                            <p class="result-value" id="maturityAmount">৳ 0</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Total Interest</h3>
+                                            <p class="result-value" id="depositInterest">৳ 0</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Annual Return</h3>
+                                            <p class="result-value" id="annualReturn">৳ 0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Savings Goal Planner -->
+                        <div class="tab-content" id="savings-tab">
+                            <div class="calculator-card">
+                                <h2><i class="fas fa-bullseye"></i> Savings Goal Planner</h2>
+                                <div class="calculator-form">
+                                    <div class="form-group">
+                                        <label for="savingsGoal">
+                                            <i class="fas fa-flag"></i> Savings Goal (BDT)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="savingsGoal" value="500000" min="10000" max="100000000" step="10000">
+                                            <div class="slider-container">
+                                                <input type="range" id="savingsGoalSlider" min="50000" max="5000000" value="500000" step="50000">
+                                                <div class="slider-labels">
+                                                    <span>50,000</span>
+                                                    <span>50,00,000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="currentSavings">
+                                            <i class="fas fa-wallet"></i> Current Savings (BDT)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="currentSavings" value="100000" min="0" max="100000000" step="10000">
+                                            <div class="slider-container">
+                                                <input type="range" id="currentSavingsSlider" min="0" max="1000000" value="100000" step="10000">
+                                                <div class="slider-labels">
+                                                    <span>0</span>
+                                                    <span>10,00,000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="monthlyContribution">
+                                            <i class="fas fa-calendar-plus"></i> Monthly Contribution (BDT)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="monthlyContribution" value="10000" min="1000" max="500000" step="1000">
+                                            <div class="slider-container">
+                                                <input type="range" id="monthlyContributionSlider" min="1000" max="100000" value="10000" step="1000">
+                                                <div class="slider-labels">
+                                                    <span>1,000</span>
+                                                    <span>1,00,000</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="savingsInterest">
+                                            <i class="fas fa-percentage"></i> Interest Rate (%)
+                                        </label>
+                                        <div class="input-with-slider">
+                                            <input type="number" id="savingsInterest" value="8" min="0" max="20" step="0.1">
+                                            <div class="slider-container">
+                                                <input type="range" id="savingsInterestSlider" min="0" max="15" value="8" step="0.1">
+                                                <div class="slider-labels">
+                                                    <span>0%</span>
+                                                    <span>15%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="calculator-actions">
+                                        <button class="btn btn-primary" id="calculateSavingsBtn">
+                                            <i class="fas fa-calculator"></i> Calculate Plan
+                                        </button>
+                                        <button class="btn btn-secondary" id="resetSavingsBtn">
+                                            <i class="fas fa-redo"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="calculator-results" id="savingsResults">
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-hourglass-half"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Time Required</h3>
+                                            <p class="result-value" id="timeRequired">0 Months</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Total Contribution</h3>
+                                            <p class="result-value" id="totalContribution">৳ 0</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="result-card">
+                                        <div class="result-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <div class="result-content">
+                                            <h3>Total Interest</h3>
+                                            <p class="result-value" id="savingsTotalInterest">৳ 0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="savings-progress" id="savingsProgress">
+                                    <h3><i class="fas fa-chart-bar"></i> Progress Overview</h3>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="savingsProgressBar"></div>
+                                        <div class="progress-labels">
+                                            <span>Current: <span id="currentProgress">৳ 0</span></span>
+                                            <span>Goal: <span id="goalAmount">৳ 0</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Info & Charts -->
+                <div class="dashboard-column">
+                    <!-- Currency Converter -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Currency Converter</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="converter-form">
+                                <div class="converter-row">
+                                    <div class="currency-input">
+                                        <input type="number" id="convertAmount" value="1000" min="1" step="1">
+                                        <select id="fromCurrency">
+                                            <option value="BDT" selected>BDT</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="INR">INR</option>
+                                        </select>
+                                    </div>
+                                    <div class="convert-icon">
+                                        <i class="fas fa-arrow-right-arrow-left"></i>
+                                    </div>
+                                    <div class="currency-input">
+                                        <input type="number" id="convertedAmount" readonly>
+                                        <select id="toCurrency">
+                                            <option value="USD">USD</option>
+                                            <option value="BDT" selected>BDT</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="INR">INR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="convertCurrencyBtn">Convert</button>
+                                
+                                <div class="exchange-rates">
+                                    <h4><i class="fas fa-chart-line"></i> Live Exchange Rates</h4>
+                                    <div class="rates-list">
+                                        <div class="rate-item">
+                                            <span>USD</span>
+                                            <span>1 USD = 110 BDT</span>
+                                        </div>
+                                        <div class="rate-item">
+                                            <span>EUR</span>
+                                            <span>1 EUR = 120 BDT</span>
+                                        </div>
+                                        <div class="rate-item">
+                                            <span>GBP</span>
+                                            <span>1 GBP = 140 BDT</span>
+                                        </div>
+                                        <div class="rate-item">
+                                            <span>INR</span>
+                                            <span>1 INR = 1.32 BDT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Schedule -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-check"></i> Payment Schedule</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="schedule-container">
+                                <div class="schedule-row header">
+                                    <span>Year</span>
+                                    <span>Principal</span>
+                                    <span>Interest</span>
+                                    <span>Balance</span>
+                                </div>
+                                <div class="schedule-body" id="paymentSchedule">
+                                    <!-- Will be populated by JavaScript -->
+                                    <div class="schedule-placeholder">
+                                        <i class="fas fa-calculator"></i>
+                                        <p>Calculate loan to see payment schedule</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BD Bank Rates -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-university"></i> Top Bank Rates</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="banks-list">
+                                <div class="bank-item">
+                                    <div class="bank-info">
+                                        <strong>Sonali Bank</strong>
+                                        <span class="bank-type">Government</span>
+                                    </div>
+                                    <div class="bank-rates">
+                                        <span>Deposit: 6.5-10%</span>
+                                        <span>Loan: 11-12.5%</span>
+                                    </div>
+                                </div>
+                                <div class="bank-item">
+                                    <div class="bank-info">
+                                        <strong>AB Bank</strong>
+                                        <span class="bank-type">Private</span>
+                                    </div>
+                                    <div class="bank-rates">
+                                        <span>Deposit: 11-11.5%</span>
+                                        <span>Loan: 12.5-14%</span>
+                                    </div>
+                                </div>
+                                <div class="bank-item">
+                                    <div class="bank-info">
+                                        <strong>Islami Bank</strong>
+                                        <span class="bank-type">Islamic</span>
+                                    </div>
+                                    <div class="bank-rates">
+                                        <span>Deposit: 9-10.5%</span>
+                                        <span>Loan: 11.5-13.5%</span>
+                                    </div>
+                                </div>
+                                <div class="bank-item">
+                                    <div class="bank-info">
+                                        <strong>Dutch-Bangla</strong>
+                                        <span class="bank-type">Private</span>
+                                    </div>
+                                    <div class="bank-rates">
+                                        <span>Deposit: 8-9.5%</span>
+                                        <span>Loan: 11-12.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Rates Table -->
+            <div class="rates-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Bangladesh Bank Rates 2024</h2>
+                </div>
+                
+                <div class="rates-table-container">
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th>Bank Name</th>
+                                <th>Type</th>
+                                <th>FDR Rate (1 Year)</th>
+                                <th>Personal Loan Rate</th>
+                                <th>Service Charge</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sonali Bank</strong></td>
+                                <td><span class="badge govt">Government</span></td>
+                                <td>6.5% - 10.0%</td>
+                                <td>11.0% - 12.5%</td>
+                                <td>0.5%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>AB Bank</strong></td>
+                                <td><span class="badge private">Private</span></td>
+                                <td>11.0% - 11.5%</td>
+                                <td>12.5% - 14.0%</td>
+                                <td>1.0%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>EXIM Bank</strong></td>
+                                <td><span class="badge private">Private</span></td>
+                                <td>8.5% - 9.5%</td>
+                                <td>12.0% - 13.5%</td>
+                                <td>0.8%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trust Bank</strong></td>
+                                <td><span class="badge private">Private</span></td>
+                                <td>0% - 2.5%</td>
+                                <td>13.5% - 14.5%</td>
+                                <td>1.2%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>ONE Bank</strong></td>
+                                <td><span class="badge private">Private</span></td>
+                                <td>3.0% - 5.0%</td>
+                                <td>11.5% - 13.0%</td>
+                                <td>0.9%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bank Asia</strong></td>
+                                <td><span class="badge private">Private</span></td>
+                                <td>7.0% - 8.5%</td>
+                                <td>10.5% - 14.5%</td>
+                                <td>0.7%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Islami Bank</strong></td>
+                                <td><span class="badge islamic">Islamic</span></td>
+                                <td>9.0% - 10.5%</td>
+                                <td>11.5% - 13.5%</td>
+                                <td>0.8%</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Zaber's Bank Calculator</h3>
+                    </div>
+                    <p class="footer-description">
+                        Complete Bangladesh banking calculator for loans, deposits, and savings planning.
+                        All calculations done locally in your browser.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('loan')">Loan EMI Calculator</a></li>
+                        <li><a href="#" onclick="switchTab('deposit')">Deposit Calculator</a></li>
+                        <li><a href="#" onclick="switchTab('savings')">Savings Planner</a></li>
+                        <li><a href="#" id="exportDataBtn">Export Data</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Banking Info</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" id="showRatesBtn">Current Rates</a></li>
+                        <li><a href="#" id="showFormulaBtn">Calculation Formula</a></li>
+                        <li><a href="#" id="showTipsBtn">Saving Tips</a></li>
+                        <li><a href="#" id="contactBtn">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Zaber's Bank Calculator. All calculations are estimates. Verify with your bank for exact rates.</p>
+                <p class="disclaimer">Data updated: December 2024 | This is a frontend-only application</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Information</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

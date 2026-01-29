@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Bank Loan & Deposit Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 BD Bank Loan & Deposit Calculator</h1>
+            <p class="subtitle">compare loan & deposit rates (bangladesh 2025–2026)</p>
+        </header>
+
+        <section class="calculator-section">
+            <div class="tabs">
+                <button class="tab-btn active" data-target="loan">Loan Calculator</button>
+                <button class="tab-btn" data-target="deposit">Deposit Calculator</button>
+            </div>
+
+            <!-- Loan Calculator -->
+            <div id="loan" class="tab-content active">
+                <h2>Loan EMI Calculator</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Loan Amount (BDT)</label>
+                        <input type="number" id="loanAmount" placeholder="e.g. 500000">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="loanRate" placeholder="e.g. 12">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure (Years)</label>
+                        <input type="number" id="loanYears" placeholder="e.g. 5">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Bank</label>
+                        <select id="loanBank">
+                            <option value="">Custom Rate</option>
+                            <option value="14">Bank Asia (14%)</option>
+                            <option value="12">Prime Bank (12%)</option>
+                            <option value="13.5">Trust Bank (13.5%)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="calculateLoan()">Calculate EMI</button>
+                <div id="loanResult" class="result-box"></div>
+            </div>
+
+            <!-- Deposit Calculator -->
+            <div id="deposit" class="tab-content">
+                <h2>Deposit / FDR Calculator</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Deposit Amount (BDT)</label>
+                        <input type="number" id="depAmount" placeholder="e.g. 100000">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="depRate" placeholder="e.g. 9">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (Years)</label>
+                        <input type="number" id="depYears" placeholder="e.g. 3">
+                    </div>
+                    <div class="form-group">
+                        <label>Select Bank</label>
+                        <select id="depBank">
+                            <option value="">Custom Rate</option>
+                            <option value="10">Sonali Bank (10%)</option>
+                            <option value="11.5">AB Bank (11.5%)</option>
+                            <option value="9.5">EXIM Bank (9.5%)</option>
+                            <option value="5">ONE Bank (5%)</option>
+                            <option value="2.5">Trust Bank (2.5%)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="calculateDeposit()">Calculate Return</button>
+                <div id="depResult" class="result-box"></div>
+            </div>
+        </section>
+
+        <section class="rate-section">
+            <h2>📊 Current BD Bank Interest Rates (2025–2026)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bank</th>
+                        <th>Deposit Rate (%)</th>
+                        <th>Loan Rate (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Sonali Bank</td><td>6.5 – 10.0</td><td>–</td></tr>
+                    <tr><td>AB Bank</td><td>11.0 – 11.5</td><td>–</td></tr>
+                    <tr><td>EXIM Bank</td><td>8.5 – 9.5</td><td>–</td></tr>
+                    <tr><td>Trust Bank</td><td>0 – 2.5</td><td>13.5 – 14.5</td></tr>
+                    <tr><td>ONE Bank</td><td>3.0 – 5.0</td><td>–</td></tr>
+                    <tr><td>Bank Asia</td><td>–</td><td>10.5 – 14.5</td></tr>
+                    <tr><td>Prime Bank</td><td>–</td><td>10.5 – 12.5</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="footer">
+            made with ❤️ for bangladesh banking awareness (frontend only project)
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
